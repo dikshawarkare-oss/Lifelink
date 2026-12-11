@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodLink | Donor Registry</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🩸 BloodLink</div>
+  <nav id="nav" class="hidden">
+    <button data-page="search">Search Donor</button><button data-page="emergency">Emergency</button>
+    <button data-page="notifications">Notifications</button><button data-page="admin" id="adminNav" class="hidden">Admin</button>
+    <button id="logoutBtn" class="outline">Logout</button>
+  </nav>
+</header>
+<main>
+  <section id="authPage" class="auth-grid">
+    <div class="hero"><p class="eyebrow">COMMUNITY BLOOD DONOR REGISTRY</p><h1>Every donor can make a difference.</h1>
+      <p>Register as a voluntary donor, find available donors, and share emergency blood requests.</p>
+    </div>
+    <div class="panel">
+      <div class="tabs"><button id="loginTab" class="active">Login</button><button id="registerTab">Register</button></div>
+      <form id="loginForm">
+        <h2>Welcome back</h2><label>Email<input type="email" id="loginEmail" required></label>
+        <label>Password<input type="password" id="loginPassword" required></label><button class="primary">Login</button>
+      </form>
+      <form id="registerForm" class="hidden">
+        <h2>Create donor account</h2><label>Full name<input id="regName" required maxlength="70"></label>
+        <label>Email<input type="email" id="regEmail" required></label><label>Password (min. 6 characters)<input type="password" id="regPassword" minlength="6" required></label>
+        <div class="two"><label>Blood group<select id="regBlood" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+        <label>City<input id="regCity" required maxlength="60"></label></div>
+        <label>Phone number<input id="regPhone" type="tel" required maxlength="15"></label>
+        <label class="check"><input type="checkbox" id="regConsent" required> I agree to be listed as a voluntary donor. My contact details will only be shown to signed-in users.</label>
+        <button class="primary">Register</button>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="appPage" class="hidden">
+    <div class="welcome"><div><p class="eyebrow">BLOODLINK DASHBOARD</p><h1 id="welcomeTitle">Welcome</h1></div><span id="userRole" class="pill">Donor</span></div>
+    <section id="searchPage" class="page panel">
+      <h2>Search blood donors</h2><p class="muted">Search only donors who have opted in to the registry.</p>
+      <form id="searchForm" class="search-row"><label>Blood group<select id="searchBlood"><option value="">Any</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>City<input id="searchCity" placeholder="Enter city"></label><button class="primary">Search</button></form>
+      <div id="donorResults" class="results"></div>
+    </section>
+    <section id="emergencyPage" class="page panel hidden">
+      <h2>Emergency blood request</h2><p class="muted">Submit a request with accurate details. Contact a hospital/blood bank for urgent medical support too.</p>
+      <form id="emergencyForm" class="form-grid"><label>Patient / requester name<input id="emName" required></label><label>Blood group<select id="emBlood" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+      <label>City / location<input id="emCity" required></label><label>Hospital name<input id="emHospital" required></label><label>Contact number<input id="emPhone" type="tel" required></label><label>Units needed<input id="emUnits" type="number" min="1" max="10" value="1" required></label>
+      <label class="wide">Additional details<textarea id="emDetails" rows="3"></textarea></label><button class="primary wide">Submit emergency request</button></form><p id="emMessage" class="message"></p>
+    </section>
+    <section id="notificationsPage" class="page panel hidden"><h2>Notifications</h2><div id="notificationList"></div></section>
+    <section id="adminPage" class="page panel hidden"><h2>Admin dashboard</h2><div class="stats" id="adminStats"></div><h3>Recent emergency requests</h3><div id="adminRequests"></div><h3>Registered donors</h3><div id="adminDonors"></div></section>
+  </section>
+</main>
+<footer>BloodLink • Student project prototype • Verify donor eligibility through qualified healthcare professionals.</footer>
+<script type="module" src="app.js"></script>
+</body></html>
